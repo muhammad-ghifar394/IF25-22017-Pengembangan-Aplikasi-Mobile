@@ -1,16 +1,22 @@
 // Hands-on 1: Transformasi Collection
-// Tugas: Dari daftar produk, tampilkan NAMA produk yang harganya di atas
-// sebuah threshold, terurut dari yang termurah ke termahal.
-// Konsep: filter, map, sortedBy
+// Tugas: Menampilkan nama produk dengan harga di atas threshold,
+// diurutkan dari harga termurah ke termahal.
 
-data class Product(val nama: String, val harga: Int, val stok: Int)
+data class Product(
+    val nama: String,
+    val harga: Int,
+    val stok: Int
+)
 
-fun produkDiAtasHarga(produk: List<Product>, minHarga: Int): List<String> {
-    // TODO 1: Saring (filter) produk yang harga-nya > minHarga
-    // TODO 2: Urutkan (sortedBy) hasil saringan dari harga termurah
-    // TODO 3: Ubah (map) menjadi List<String> berisi nama produk saja
+fun produkDiAtasHarga(
+    produk: List<Product>,
+    minHarga: Int
+): List<String> {
 
-    return emptyList()
+    return produk
+        .filter { it.harga > minHarga }
+        .sortedBy { it.harga }
+        .map { it.nama }
 }
 
 fun main() {
@@ -23,7 +29,7 @@ fun main() {
     )
 
     val hasil = produkDiAtasHarga(katalog, 100_000)
+
     println("Produk dengan harga di atas Rp100.000 (termurah dulu):")
     println(hasil)
-    // Expected: [Webcam HD, Keyboard Mechanical, Monitor 24 inch]
 }
