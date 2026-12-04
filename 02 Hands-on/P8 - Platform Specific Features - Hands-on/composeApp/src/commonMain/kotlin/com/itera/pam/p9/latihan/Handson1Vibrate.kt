@@ -8,22 +8,29 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-// Hands-on 1: expect/actual Lanjutan — Getar Perangkat
-// `vibrate()` sudah diimplementasikan lewat expect/actual (lihat Platform.kt
-// dan actual-nya di androidMain/iosMain/desktopMain) — tugasmu di sini hanya
-// memanggilnya dari tombol di bawah.
-//
-// TODO 1: import com.itera.pam.p9.vibrate
-// TODO 2: Panggil vibrate() di dalam onClick tombol
-// TODO 3: Tambahkan Text yang menjelaskan platform mana yang benar-benar
-//         bergetar (Android & iOS bergetar sungguhan, Desktop hanya
-//         mencetak log ke console)
+import com.itera.pam.p9.vibrate
+import com.itera.pam.p9.getPlatformName
 
 @Composable
 fun Handson1Screen() {
-    Column(modifier = Modifier.padding(16.dp)) {
-        Text("Hands-on 1: Getar Perangkat (expect/actual)")
-        Button(onClick = { /* TODO 2 */ }) {
+
+    Column(
+        modifier = Modifier.padding(16.dp)
+    ) {
+
+        Text("Hands-on 1: Getar Perangkat")
+
+        Text("Platform: ${getPlatformName()}")
+
+        Text(
+            "Android dan iOS mendukung getar. Desktop hanya menampilkan log."
+        )
+
+        Button(
+            onClick = {
+                vibrate()
+            }
+        ) {
             Text("Getar!")
         }
     }
